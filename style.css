@@ -1,0 +1,89 @@
+/* Ubaidullah Khan - Premium AI Portfolio CSS System */
+
+/* Root variables & styling options */
+:root {
+    --glass-background: rgba(13, 17, 39, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --glow-color-1: rgba(0, 242, 254, 0.2);
+    --glow-color-2: rgba(79, 172, 254, 0.2);
+    --glow-color-3: rgba(243, 85, 218, 0.2);
+}
+
+/* Custom Scrollbar for sleek recruiter experience */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #05070F;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #00F2FE;
+    box-shadow: 0 0 10px #00F2FE;
+}
+
+/* Glassmorphism utility card configurations */
+.glass-panel {
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+/* Slow rotation animation for Hero Image tech rings */
+@keyframes spin-slow {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+.animate-spin-slow {
+    animation: spin-slow 15s linear infinite;
+}
+
+/* Floating animation for subtle futuristic micro-interactions */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+.float-element {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Skill card dynamic hover transformations */
+.skill-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skill-card:hover {
+    transform: translateY(-6px);
+    background: rgba(13, 17, 39, 0.7);
+    box-shadow: 0 10px 30px -10px rgba(0, 242, 254, 0.15);
+}
+
+/* Project card zoom & glow triggers */
+.project-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-card:hover {
+    transform: translateY(-8px);
+    background: rgba(13, 17, 39, 0.6);
+}
+
+/* Smooth active menu buttons */
+.mobile-link {
+    transition: color 0.3s ease;
+}
+
+/* Neural Network canvas optimization */
+#neuralCanvas {
+    mix-blend-mode: screen;
+}

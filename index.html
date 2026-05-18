@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubaidullah Khan | AI Engineer Portfolio</title>
+    <meta name="description" content="Professional portfolio of Ubaidullah Khan, a BS Artificial Intelligence Student and aspiring AI Engineer from Pakistan specializing in ML, AI systems, and Software Engineering.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            DEFAULT: '#05070F',
+                            card: '#0D1127',
+                            border: '#1E295D',
+                        },
+                        neon: {
+                            cyan: '#00F2FE',
+                            purple: '#4FACFE',
+                            magenta: '#F355DA',
+                        }
+                    },
+                    backgroundImage: {
+                        'neural-glow': 'radial-gradient(circle at 50% 50%, rgba(79, 172, 254, 0.15) 0%, transparent 60%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-slate-100 font-sans overflow-x-hidden relative">
+
+    <!-- Interactive Canvas Background for Neural/AI connection effect -->
+    <canvas id="neuralCanvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- Custom Glowing Ambient Lights -->
+    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-purple-900/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-dark/60 border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="relative w-9 h-9 rounded-lg bg-gradient-to-tr from-neon-purple to-neon-cyan flex items-center justify-center overflow-hidden shadow-lg shadow-purple-500/20">
+                    <span class="font-heading font-bold text-white text-lg tracking-wider">U</span>
+                    <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </div>
+                <span class="font-heading font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-neon-cyan">Ubaidullah Khan</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200">About</a>
+                <a href="#skills" class="text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200">Skills</a>
+                <a href="#projects" class="text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200">Projects</a>
+                <a href="#education" class="text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200">Education</a>
+                <a href="#experience" class="text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200">Activities</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon-cyan/50 transition-all duration-300 shadow-sm">Get In Touch</a>
+            </div>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <button id="menuBtn" class="md:hidden text-slate-400 hover:text-white focus:outline-none z-50">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Fullscreen Navigation -->
+        <div id="mobileMenu" class="fixed inset-0 bg-dark/95 backdrop-blur-lg flex-col justify-center items-center gap-8 text-2xl font-heading font-medium tracking-wide hidden md:hidden z-40 transition-all duration-300">
+            <a href="#about" class="mobile-link text-slate-400 hover:text-white">About</a>
+            <a href="#skills" class="mobile-link text-slate-400 hover:text-white">Skills</a>
+            <a href="#projects" class="mobile-link text-slate-400 hover:text-white">Projects</a>
+            <a href="#education" class="mobile-link text-slate-400 hover:text-white">Education</a>
+            <a href="#experience" class="mobile-link text-slate-400 hover:text-white">Activities</a>
+            <a href="#contact" class="mobile-link text-neon-cyan">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-7xl mx-auto px-6">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-screen pt-32 pb-20 flex flex-col md:flex-row items-center justify-between gap-12 relative">
+            <div class="flex-1 space-y-8 text-center md:text-left">
+                <!-- Recruiter Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Open for Recruiter Contact</span>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-neon-cyan font-semibold tracking-widest uppercase text-sm font-heading">Artificial Intelligence Student</p>
+                    <h1 class="text-5xl md:text-7xl font-heading font-extrabold tracking-tight text-white leading-tight">
+                        Ubaidullah Khan
+                    </h1>
+                    <h2 class="text-xl md:text-2xl font-medium text-slate-400">
+                        AI Engineer <span class="text-neon-purple font-light">|</span> BS Artificial Intelligence Student
+                    </h2>
+                </div>
+
+                <p class="text-slate-300 text-lg leading-relaxed max-w-xl mx-auto md:mx-0">
+                    Passionate about harnessing the potential of Artificial Intelligence, Machine Learning, and Computer Vision to build intelligent solutions that solve complex real-world problems.
+                </p>
+
+                <!-- CTA Action Buttons -->
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                    <a href="#projects" class="px-8 py-4 rounded-xl font-semibold bg-gradient-to-r from-neon-purple to-neon-cyan text-white hover:shadow-lg hover:shadow-purple-500/20 transform hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
+                        <span>View Projects</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 rounded-xl font-semibold bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white transform hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
+                        <span>Contact Me</span>
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </a>
+                    <a href="#" class="px-8 py-4 rounded-xl font-semibold bg-dark-card border border-white/5 hover:border-neon-cyan/30 text-slate-300 hover:text-white transform hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>Download CV</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Image Showcase -->
+            <div class="flex-1 flex justify-center items-center">
+                <div class="relative w-72 h-72 md:w-96 md:h-96 group">
+                    <!-- Tech Ring animations around image -->
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-neon-cyan via-neon-purple to-neon-magenta opacity-30 blur-2xl group-hover:opacity-40 transition-opacity duration-500"></div>
+                    <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-neon-cyan to-neon-purple opacity-20 group-hover:opacity-100 animate-spin-slow transition-all duration-700"></div>
+                    
+                    <!-- Cropped Image container (Face and Shoulders focus) -->
+                    <div class="relative w-full h-full rounded-full overflow-hidden border-2 border-white/10 backdrop-blur-lg p-3 bg-dark-card/60 flex items-center justify-center">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 border border-white/10 shadow-inner relative">
+                            <img src="assets/headshot.jpg" alt="Ubaidullah Khan" class="w-full h-full object-cover object-[center_20%] scale-110 group-hover:scale-115 transition-transform duration-500">
+                            <!-- Overlay gradients -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section id="about" class="py-24 border-t border-white/5 scroll-mt-20">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <!-- Left stats & highlights column -->
+                <div class="md:col-span-5 space-y-6">
+                    <div class="p-8 rounded-2xl bg-dark-card/40 border border-white/5 backdrop-blur-md relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-neon-cyan/5 rounded-full blur-xl"></div>
+                        <h4 class="text-neon-cyan font-semibold tracking-wider uppercase text-xs mb-6">Discipline & Mindset</h4>
+                        <ul class="space-y-4 text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 flex items-center justify-center w-5 h-5 rounded-full bg-neon-cyan/15 text-neon-cyan text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <div>
+                                    <strong class="text-white block">Continuous Learning</strong>
+                                    Constantly evolving skills parallel to modern AI breakthroughs.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 flex items-center justify-center w-5 h-5 rounded-full bg-neon-purple/15 text-neon-purple text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <div>
+                                    <strong class="text-white block">Collaborative Work</strong>
+                                    Dynamic teammate bringing positivity, empathy, and active listening.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 flex items-center justify-center w-5 h-5 rounded-full bg-neon-magenta/15 text-neon-magenta text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <div>
+                                    <strong class="text-white block">Systematic Discipline</strong>
+                                    Committed to precision, quality code, and scientific problem-solving.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right text narrative column -->
+                <div class="md:col-span-7 space-y-6">
+                    <div class="inline-block px-3 py-1 rounded-md bg-neon-cyan/10 border border-neon-cyan/20 text-neon-cyan text-xs font-semibold uppercase tracking-widest">
+                        About Me
+                    </div>
+                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-white">
+                        Pioneering Intelligent Solutions Through Rigor & Passion
+                    </h3>
+                    <p class="text-slate-300 text-lg leading-relaxed">
+                        I am a dedicated BS Artificial Intelligence student from Khyber Pakhtunkhwa, Pakistan, driven by a profound fascination with neural systems and intelligent computing. My mission is to design software architectures that effectively leverage state-of-the-art machine learning models to improve everyday workflows and automate complex analytical tasks.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed">
+                        Through my academic journey, I have cultivated a structured approach to technical challenges, coupling strong algorithm design skills in Python and C++ with premium engineering practices. I believe in fostering active community collaboration, assisting peers, and maintaining a high level of code readability and system efficiency.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS SECTION -->
+        <section id="skills" class="py-24 border-t border-white/5 scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-block px-3 py-1 rounded-md bg-neon-purple/10 border border-neon-purple/20 text-neon-purple text-xs font-semibold uppercase tracking-widest">
+                    Technical Core
+                </div>
+                <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">
+                    Expertise & Tooling
+                </h3>
+                <p class="text-slate-400">
+                    A comprehensive set of technical and interpersonal capabilities designed for high-impact AI Engineering.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill 1: Python -->
+                <div class="skill-card p-6 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md hover:border-neon-cyan/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-cyan/10 text-neon-cyan flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-brands fa-python text-2xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-white mb-2">Python</h4>
+                    <p class="text-sm text-slate-400">Core language for machine learning, data structures, scripting, and backend system development.</p>
+                </div>
+
+                <!-- Skill 2: C++ -->
+                <div class="skill-card p-6 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md hover:border-neon-purple/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-purple/10 text-neon-purple flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="font-heading font-bold text-lg">C++</span>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-white mb-2">C++</h4>
+                    <p class="text-sm text-slate-400">High-performance systems engineering, algorithmic problem solving, and basic computational models.</p>
+                </div>
+
+                <!-- Skill 3: HTML/CSS -->
+                <div class="skill-card p-6 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md hover:border-neon-magenta/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-magenta/10 text-neon-magenta flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-code text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-white mb-2">HTML/CSS</h4>
+                    <p class="text-sm text-slate-400">Responsive user interface design, modern layouts, CSS custom variables, and sleek dark modes.</p>
+                </div>
+
+                <!-- Skill 4: Machine Learning -->
+                <div class="skill-card p-6 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md hover:border-neon-cyan/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-cyan/10 text-neon-cyan flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-brain text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-white mb-2">Machine Learning</h4>
+                    <p class="text-sm text-slate-400">Model training, dataset curation, predictive analytics, and deep understanding of mathematical modeling.</p>
+                </div>
+
+                <!-- Skill 5: Artificial Intelligence -->
+                <div class="skill-card p-6 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md hover:border-neon-purple/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-purple/10 text-neon-purple flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-network-wired text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-white mb-2">Artificial Intelligence</h4>
+                    <p class="text-sm text-slate-400">Computer vision, heuristics, searching systems, natural language architectures, and automation models.</p>
+                </div>
+
+                <!-- Skill 6: Prompt Engineering -->
+                <div class="skill-card p-6 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md hover:border-neon-magenta/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-magenta/10 text-neon-magenta flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-white mb-2">Prompt Engineering</h4>
+                    <p class="text-sm text-slate-400">Optimizing large language model responses via advanced zero-shot, few-shot, and chain-of-thought methods.</p>
+                </div>
+
+                <!-- Skill 7: Communication Skills -->
+                <div class="skill-card p-6 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md hover:border-neon-cyan/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-cyan/10 text-neon-cyan flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-comments text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-white mb-2">Communication</h4>
+                    <p class="text-sm text-slate-400">Articulating complex technical definitions clearly, giving presentations, and keeping projects transparent.</p>
+                </div>
+
+                <!-- Skill 8: Team Collaboration -->
+                <div class="skill-card p-6 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md hover:border-neon-purple/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-purple/10 text-neon-purple flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-users text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-white mb-2">Collaboration</h4>
+                    <p class="text-sm text-slate-400">Synergistic engineering in academic peer projects, software sprints, and technical team roles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECTS SECTION -->
+        <section id="projects" class="py-24 border-t border-white/5 scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-block px-3 py-1 rounded-md bg-neon-magenta/10 border border-neon-magenta/20 text-neon-magenta text-xs font-semibold uppercase tracking-widest">
+                    Showcase
+                </div>
+                <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">
+                    Featured Innovations
+                </h3>
+                <p class="text-slate-400">
+                    A curated collection of development projects spanning natural language processing, responsive interfaces, and systems engineering.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1: AI Chatbot -->
+                <div class="project-card group rounded-2xl bg-dark-card/25 border border-white/5 overflow-hidden backdrop-blur-md hover:border-neon-purple/40 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-900/10">
+                    <div class="h-64 overflow-hidden relative border-b border-white/5">
+                        <img src="assets/chatbot.png" alt="AI Chatbot Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/90 to-dark/10"></div>
+                        <div class="absolute bottom-4 left-4 flex gap-2">
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-neon-purple/20 text-neon-purple border border-neon-purple/30">NLP</span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30">Python</span>
+                        </div>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <h4 class="font-heading font-bold text-2xl text-white">AI Chatbot Assistant</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            An intelligent conversational agent built with modern LLM fine-tuning techniques, tailored to answer domain-specific inquiries with zero-shot generalization capabilities.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                            <span>LLMs</span> &bull; <span>Transformers</span> &bull; <span>Gradio UI</span> &bull; <span>Python</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4">
+                            <a href="#" class="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-100 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon-purple/50 transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-brands fa-github text-sm"></i>
+                                <span>Code Base</span>
+                            </a>
+                            <a href="#" class="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-neon-purple to-neon-cyan hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-play text-sm"></i>
+                                <span>Live Demo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Premium Portfolio -->
+                <div class="project-card group rounded-2xl bg-dark-card/25 border border-white/5 overflow-hidden backdrop-blur-md hover:border-neon-cyan/40 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-900/10">
+                    <div class="h-64 overflow-hidden relative border-b border-white/5 bg-slate-900 flex items-center justify-center">
+                        <!-- Custom CSS Preview Layout since we couldn't fetch an image -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-dark-card via-blue-950/20 to-purple-950/20 flex flex-col justify-center items-center p-6 text-center">
+                            <i class="fa-solid fa-address-card text-5xl text-neon-cyan mb-4 animate-bounce"></i>
+                            <span class="text-xl font-heading font-extrabold text-white">Ubaidullah Khan Portfolio</span>
+                            <span class="text-xs text-slate-400 mt-2">Ultra-Modern Glassmorphic Presentation</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/90 to-dark/10"></div>
+                        <div class="absolute bottom-4 left-4 flex gap-2">
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30">Web UI</span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-neon-magenta/20 text-neon-magenta border border-neon-magenta/30">CSS Variables</span>
+                        </div>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <h4 class="font-heading font-bold text-2xl text-white">Premium Developer Portfolio</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            This high-fidelity developer showcase. Built with smooth structural layouts, modular grids, custom JS particle physics, and optimized responsive designs.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                            <span>HTML5</span> &bull; <span>Tailwind CSS</span> &bull; <span>Vanilla JS</span> &bull; <span>Glow FX</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4">
+                            <a href="#" class="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-100 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon-cyan/50 transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-brands fa-github text-sm"></i>
+                                <span>Code Base</span>
+                            </a>
+                            <a href="#" class="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-neon-purple to-neon-cyan hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-play text-sm"></i>
+                                <span>Live Demo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Student Management System -->
+                <div class="project-card group rounded-2xl bg-dark-card/25 border border-white/5 overflow-hidden backdrop-blur-md hover:border-neon-magenta/40 transition-all duration-300 hover:shadow-2xl hover:shadow-pink-900/10">
+                    <div class="h-64 overflow-hidden relative border-b border-white/5 bg-slate-900 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-dark-card via-purple-950/20 to-pink-950/20 flex flex-col justify-center items-center p-6 text-center">
+                            <i class="fa-solid fa-graduation-cap text-5xl text-neon-magenta mb-4"></i>
+                            <span class="text-xl font-heading font-extrabold text-white">Student Management Suite</span>
+                            <span class="text-xs text-slate-400 mt-2">Comprehensive Academic Administration</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/90 to-dark/10"></div>
+                        <div class="absolute bottom-4 left-4 flex gap-2">
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-neon-magenta/20 text-neon-magenta border border-neon-magenta/30">C++ Systems</span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30">Database</span>
+                        </div>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <h4 class="font-heading font-bold text-2xl text-white">Student Management System</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A highly optimized desktop software utility utilizing structural data schemas in C++ to allow secure sorting, tracking, search indexing, and calculation of student statistics.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                            <span>C++</span> &bull; <span>File Handling</span> &bull; <span>Sorting Algos</span> &bull; <span>Data Structures</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4">
+                            <a href="#" class="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-100 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon-magenta/50 transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-brands fa-github text-sm"></i>
+                                <span>Code Base</span>
+                            </a>
+                            <a href="#" class="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-neon-purple to-neon-cyan hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-play text-sm"></i>
+                                <span>Live Demo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Machine Learning Projects -->
+                <div class="project-card group rounded-2xl bg-dark-card/25 border border-white/5 overflow-hidden backdrop-blur-md hover:border-neon-cyan/40 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-900/10">
+                    <div class="h-64 overflow-hidden relative border-b border-white/5 bg-slate-900 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-dark-card via-blue-950/20 to-teal-950/20 flex flex-col justify-center items-center p-6 text-center">
+                            <i class="fa-solid fa-chart-line text-5xl text-neon-cyan mb-4 animate-pulse"></i>
+                            <span class="text-xl font-heading font-extrabold text-white">ML Analytic Suite</span>
+                            <span class="text-xs text-slate-400 mt-2">Supervised Model Training & Metrics</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/90 to-dark/10"></div>
+                        <div class="absolute bottom-4 left-4 flex gap-2">
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30">Analytics</span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-neon-purple/20 text-neon-purple border border-neon-purple/30">PyTorch</span>
+                        </div>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <h4 class="font-heading font-bold text-2xl text-white">Machine Learning Projects Hub</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A modular platform for experimenting with machine learning algorithms. Features deep regressions, SVM classifications, dataset normalizations, and visual metric plots.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                            <span>Scikit-Learn</span> &bull; <span>Pandas</span> &bull; <span>Matplotlib</span> &bull; <span>Python</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4">
+                            <a href="#" class="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-100 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon-cyan/50 transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-brands fa-github text-sm"></i>
+                                <span>Code Base</span>
+                            </a>
+                            <a href="#" class="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-neon-purple to-neon-cyan hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-play text-sm"></i>
+                                <span>Live Demo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EDUCATION SECTION -->
+        <section id="education" class="py-24 border-t border-white/5 scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-block px-3 py-1 rounded-md bg-neon-cyan/10 border border-neon-cyan/20 text-neon-cyan text-xs font-semibold uppercase tracking-widest">
+                    Academic
+                </div>
+                <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">
+                    Education History
+                </h3>
+                <p class="text-slate-400">
+                    Building a highly technical foundation in mathematics, algorithm design, and core artificial intelligence systems.
+                </p>
+            </div>
+
+            <!-- Timeline UI layout -->
+            <div class="max-w-4xl mx-auto relative border-l-2 border-white/5 pl-8 md:pl-12 space-y-12">
+                
+                <!-- Degree Entry -->
+                <div class="relative group">
+                    <!-- Dot Accent -->
+                    <div class="absolute -left-[41px] md:-left-[57px] top-1.5 w-6 h-6 rounded-full bg-dark border-4 border-neon-cyan group-hover:scale-125 transition-transform duration-300 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/20">
+                            2023 - Present (In Progress)
+                        </span>
+                        <h4 class="text-2xl font-heading font-bold text-white group-hover:text-neon-cyan transition-colors duration-200">
+                            BS Artificial Intelligence
+                        </h4>
+                        <div class="text-lg font-medium text-slate-300">
+                            Department of Computer Science & AI
+                        </div>
+                        <p class="text-slate-400 leading-relaxed max-w-2xl">
+                            Extensive coursework covering foundations of machine learning, logic, vector calculus, statistical inference, data structures, and intelligent robotics. Focused on optimizing analytical architectures and understanding large scale neural networks.
+                        </p>
+                        <div class="text-xs text-slate-500 italic">
+                            Khyber Pakhtunkhwa, Pakistan
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basic Higher Secondary Education Accent -->
+                <div class="relative group">
+                    <div class="absolute -left-[41px] md:-left-[57px] top-1.5 w-6 h-6 rounded-full bg-dark border-4 border-white/10 group-hover:scale-125 transition-transform duration-300 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 bg-slate-500 rounded-full"></div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/5 text-slate-400 border border-white/10">
+                            Secondary & Higher Studies
+                        </span>
+                        <h4 class="text-2xl font-heading font-bold text-white">
+                            Intermediate in Pre-Engineering / Computer Sciences
+                        </h4>
+                        <div class="text-lg font-medium text-slate-300">
+                            Academic Foundation Board
+                        </div>
+                        <p class="text-slate-400 leading-relaxed max-w-2xl">
+                            Strong focus on advanced mathematics, structural physics, and core analytical modules laying the solid foundational background necessary for computational reasoning.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. EXPERIENCE / ACTIVITIES SECTION -->
+        <section id="experience" class="py-24 border-t border-white/5 scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-block px-3 py-1 rounded-md bg-neon-purple/10 border border-neon-purple/20 text-neon-purple text-xs font-semibold uppercase tracking-widest">
+                    Engagement
+                </div>
+                <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">
+                    Experience & Activities
+                </h3>
+                <p class="text-slate-400">
+                    Applying technical proficiency to collaborate, lead academic groups, and assist peers in core topics.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Activity 1: Academic Assistance -->
+                <div class="p-8 rounded-2xl bg-dark-card/20 border border-white/5 backdrop-blur-md hover:border-neon-purple/40 transition-all duration-300 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-neon-purple/5 rounded-full blur-2xl"></div>
+                    <div class="w-12 h-12 rounded-xl bg-neon-purple/10 text-neon-purple flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-chalkboard-user text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-2xl text-white mb-3">Classroom Peer Assistance</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Dedicated significant personal hours assisting and mentoring classmates in advanced Mathematics, Vector Calculus, and basic C++ / Python coding paradigms. Explained complex analytical algorithms to elevate the collective comprehension of my cohort.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-xs text-neon-purple font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Mathematics & Programming Mentor</span>
+                    </div>
+                </div>
+
+                <!-- Activity 2: Collaboration & Leadership -->
+                <div class="p-8 rounded-2xl bg-dark-card/20 border border-white/5 backdrop-blur-md hover:border-neon-cyan/40 transition-all duration-300 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-neon-cyan/5 rounded-full blur-2xl"></div>
+                    <div class="w-12 h-12 rounded-xl bg-neon-cyan/10 text-neon-cyan flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-people-group text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-2xl text-white mb-3">Academic Collaboration</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Spearheaded multiple computer science student groups to complete semester projects, coordinating workloads, assigning design specifications, and ensuring highly compliant code guidelines. Promoted deep teamwork, empathy, and active listening.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-xs text-neon-cyan font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Project Coordination & Leadership</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact" class="py-24 border-t border-white/5 scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-block px-3 py-1 rounded-md bg-neon-magenta/10 border border-neon-magenta/20 text-neon-magenta text-xs font-semibold uppercase tracking-widest">
+                    Reach Out
+                </div>
+                <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">
+                    Start a Conversation
+                </h3>
+                <p class="text-slate-400">
+                    Interested in academic collaborations, project commissions, or junior recruitments? Leave a line!
+                </p>
+            </div>
+
+            <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
+                <!-- Email Contact Card -->
+                <a href="mailto:ubaidullah.work@example.com" class="p-8 rounded-2xl bg-dark-card/25 border border-white/5 backdrop-blur-md hover:border-neon-cyan/40 transition-all duration-300 group text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-neon-cyan/10 text-neon-cyan flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <i class="fa-solid fa-envelope text-2xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-white mb-2">Email Address</h4>
+                    <span class="text-sm text-slate-400 break-all hover:text-neon-cyan transition-colors">ubaidullah.work@example.com</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-widest mt-4">Send Mail</span>
+                </a>
+
+                <!-- LinkedIn Contact Card -->
+                <a href="#" target="_blank" class="p-8 rounded-2xl bg-dark-card/25 border border-white/5 backdrop-blur-md hover:border-neon-purple/40 transition-all duration-300 group text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-neon-purple/10 text-neon-purple flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <i class="fa-brands fa-linkedin-in text-2xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-white mb-2">LinkedIn Professional</h4>
+                    <span class="text-sm text-slate-400 hover:text-neon-purple transition-colors">linkedin.com/in/ubaidullah-khan</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-widest mt-4">Connect Now</span>
+                </a>
+
+                <!-- Location Card -->
+                <div class="p-8 rounded-2xl bg-dark-card/25 border border-white/5 backdrop-blur-md hover:border-neon-magenta/40 transition-all duration-300 text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-neon-magenta/10 text-neon-magenta flex items-center justify-center mb-6 shadow-md">
+                        <i class="fa-solid fa-location-dot text-2xl animate-bounce"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-white mb-2">Current Residence</h4>
+                    <span class="text-sm text-slate-400">Khyber Pakhtunkhwa, Pakistan</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-widest mt-4">Location</span>
+                </div>
+            </div>
+
+            <!-- Recruiter Form Integration -->
+            <div class="max-w-3xl mx-auto mt-12 p-8 rounded-2xl bg-dark-card/30 border border-white/5 backdrop-blur-md">
+                <form class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Your Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-dark/60 border border-white/10 text-white focus:outline-none focus:border-neon-cyan transition-colors" placeholder="Recruiter / Collaborator">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Your Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg bg-dark/60 border border-white/10 text-white focus:outline-none focus:border-neon-cyan transition-colors" placeholder="name@company.com">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Message</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-dark/60 border border-white/10 text-white focus:outline-none focus:border-neon-cyan transition-colors" placeholder="Introduce yourself or leave your query..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl font-bold uppercase tracking-wider text-xs text-white bg-gradient-to-r from-neon-purple via-neon-cyan to-neon-magenta hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300">
+                        Transmit Message
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. FOOTER SECTION -->
+    <footer class="relative z-10 border-t border-white/5 bg-dark-card/30 backdrop-blur-md py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-neon-purple to-neon-cyan flex items-center justify-center">
+                    <span class="font-heading font-bold text-white text-sm">U</span>
+                </div>
+                <span class="font-heading font-semibold text-slate-200">Ubaidullah Khan</span>
+            </div>
+
+            <p class="text-xs text-slate-500 text-center md:text-left">
+                &copy; 2026 Ubaidullah Khan. Designed with passion for AI and Innovation.
+            </p>
+
+            <!-- Social Media Icons -->
+            <div class="flex items-center gap-4">
+                <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon-cyan/50 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-300">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon-purple/50 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-300">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon-magenta/50 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-300">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script File for Particle connection and menu interaction -->
+    <script src="script.js"></script>
+</body>
+</html>
